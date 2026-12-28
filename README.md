@@ -23,10 +23,10 @@ One palette, every format. Edit the source, run the build, never touch the gener
 - **Sublime Text**: copy `sublime/*` to `~/Library/Application Support/Sublime Text/Packages/User/`, then UI: Select Color Scheme
 - **Obsidian**: copy a folder from `obsidian/` to `<vault>/.obsidian/themes/`, then Settings > Appearance. Each has a light and a dark mode.
 - **Vim**: copy `vim/colors/*` to `~/.vim/colors/`, then in `.vimrc`: `set termguicolors`, `syntax on`, `colorscheme quiet-zenburn`
-- **Emacs**: `(add-to-list 'custom-theme-load-path "~/.config/quiet-themes/emacs/")` then `(load-theme 'quiet-zenburn t)`
+- **Emacs**: `(add-to-list 'custom-theme-load-path "/path/to/quiet-themes/emacs/")` then `(load-theme 'quiet-zenburn t)`
 - **Kate**: Settings > Configure Kate > Color Themes > Import, from `kate/`, then pick it as the default theme
-- **Pandoc, HTML**: `pandoc -s --css ~/.config/quiet-themes/pandoc/quiet-zenburn.css in.md -o out.html`. Add `--embed-resources` for a single file to share. The `-auto` files follow light/dark mode.
-- **Pandoc, PDF and Word** (code blocks only): `--syntax-highlighting ~/.config/quiet-themes/kate/quiet-solarized-light.theme`
+- **Pandoc, HTML**: `pandoc -s --css pandoc/quiet-zenburn.css in.md -o out.html`. Add `--embed-resources` for a single file to share. The `-auto` files follow light/dark mode.
+- **Pandoc, PDF and Word** (code blocks only): `--syntax-highlighting kate/quiet-solarized-light.theme`
 - **Anything else**: `base16/` holds standard Base16 files. Approximate: Base16 has only 16 slots and fixed meanings.
 
 ## Repository
