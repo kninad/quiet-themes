@@ -1,0 +1,17 @@
+/* Optional basics: page and code colours (highlight.js and Prism). */
+body { background: var(--q-bg); color: var(--q-text); }
+a { color: var(--q-info); }
+::selection { background: var(--q-selection); }
+pre { background: var(--q-bg-alt); border: 1px solid var(--q-border); }
+.hljs, code[class*="language-"], pre[class*="language-"] { color: var(--q-text); }
+.hljs-punctuation, .hljs-operator, .hljs-tag, .token.punctuation, .token.operator { color: var(--q-punctuation); }
+.hljs-keyword, .hljs-meta, .token.keyword, .token.decorator, .token.atrule, .token.important { color: var(--q-keyword); }
+.hljs-title, .hljs-section, .hljs-attribute, .token.function, .token.class-name, .token.property { color: var(--q-definition); }
+.hljs-type, .hljs-built_in, .hljs-title.inherited__, .token.builtin { color: var(--q-type); }
+.hljs-string, .hljs-regexp, .hljs-name, .hljs-tag .hljs-attr, .hljs-selector-tag, .hljs-selector-class, .hljs-selector-id, .hljs-selector-attr, .hljs-selector-pseudo,
+.token.string, .token.regex, .token.tag, .token.attr-name, .token.attr-value, .token.selector { color: var(--q-string); }
+.hljs-number, .hljs-literal, .token.number, .token.boolean, .token.constant { color: var(--q-number); }
+.hljs-comment, .token.comment, .token.triple-quoted-string { color: var(--q-comment); font-style: italic; }
+/* Plain on purpose, as in VS Code: variables, JSON keys, shell commands, code inside strings. */
+.hljs-attr, .hljs-variable, .hljs-params, .hljs-subst, .token.variable, .token.interpolation,
+.language-json .token.property, .language-bash .token.function { color: var(--q-text); }

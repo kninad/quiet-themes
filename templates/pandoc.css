@@ -1,0 +1,32 @@
+/* Layout. Pandoc drops its own layout CSS when --css is used, so it lives here. */
+html { background: var(--q-bg); color: var(--q-text); }
+body { max-width: 44rem; margin: 0 auto; padding: 3rem 1.25rem; line-height: 1.6; font-family: system-ui, sans-serif; overflow-wrap: break-word; }
+h1, h2, h3, h4, h5, h6 { color: var(--q-definition); line-height: 1.25; margin: 2em 0 0.6em; }
+header#title-block-header { margin-bottom: 2.5rem; }
+h1.title { margin-top: 0; }
+.subtitle, .author, .date, figcaption, table caption { color: var(--q-punctuation); }
+a { color: var(--q-info); }
+::selection { background: var(--q-selection); }
+img, svg { max-width: 100%; height: auto; }
+hr { border: 0; border-top: 1px solid var(--q-border); margin: 2em 0; }
+blockquote { margin: 1.2em 0; padding-left: 1em; border-left: 3px solid var(--q-border); color: var(--q-punctuation); }
+table { border-collapse: collapse; margin: 1.2em 0; display: block; overflow-x: auto; }
+th, td { padding: 0.35em 0.8em; border-bottom: 1px solid var(--q-border); text-align: left; }
+th { background: var(--q-bg-alt); }
+code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.88em; }
+:not(pre) > code { background: var(--q-bg-alt); padding: 0.12em 0.35em; border-radius: 3px; }
+pre { background: var(--q-bg-alt); border: 1px solid var(--q-border); padding: 0.8em 1em; overflow-x: auto; line-height: 1.45; }
+div.sourceCode { background: none; color: inherit; overflow: visible; margin: 1.2em 0; }
+pre.sourceCode { margin: 0; }
+pre.numberSource { border-left: 1px solid var(--q-border); }
+pre.numberSource code > span > a:first-child::before { color: var(--q-comment); }
+nav#TOC { border-bottom: 1px solid var(--q-border); padding-bottom: 1em; margin-bottom: 2em; }
+nav#TOC ul { list-style: none; padding-left: 1.2em; }
+nav#TOC > ul { padding-left: 0; }
+ul.task-list { list-style: none; padding-left: 0.5em; }
+span.smallcaps { font-variant: small-caps; }
+div.columns { display: flex; gap: 1.5em; }
+div.column { flex: auto; overflow-x: auto; }
+@media print { html { background: none; } body { max-width: none; padding: 0; } pre { white-space: pre-wrap; } }
+
+/* Code colours (Pandoc's own highlighter). */
