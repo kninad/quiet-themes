@@ -15,7 +15,7 @@ There are four themes. Each one also comes in a Hard and a Soft version, which m
 
 Download the themes:
 
-    git clone git@github.com:kninad/quiet-themes.git
+    git clone https://github.com/kninad/quiet-themes.git
     cd quiet-themes
 
 This needs git 2.29 or newer. Run the commands below from this folder. The paths are for macOS.
