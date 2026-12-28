@@ -25,12 +25,12 @@ class Theme:
         self.slug = name.lower().replace(" ", "-")
         self.ansi = [colors[r] for r in ANSI]
 
-    def mix(self, role, alpha=None):
-        """A role flattened onto the background, for apps without transparency."""
+    def mix(self, role, alpha=None, onto="bg"):
+        """A role flattened onto the background (or another role), for apps without transparency."""
         color = self.c[role]
         a = int(alpha or color[7:] or "ff", 16) / 255
         rgb = lambda h: [int(h[i:i + 2], 16) for i in (1, 3, 5)]
-        return "#" + "".join(f"{round(f * a + b * (1 - a)):02x}" for f, b in zip(rgb(color), rgb(self.c["bg"])))
+        return "#" + "".join(f"{round(f * a + b * (1 - a)):02x}" for f, b in zip(rgb(color), rgb(self.c[onto])))
 
 
 def load(path):
@@ -392,13 +392,18 @@ def pandoc(out, themes, _):
 
 # --- Base16 (Tinted Theming): a common format many other apps can import -------
 
-BASE16 = "bg bg_alt border comment muted text strong strong error number type string info definition keyword magenta".split()
+BASE16 = "bg bg_alt border comment punctuation text strong strong error number type string info definition keyword magenta".split()
 
 
 def base16(out, themes, _):
     for t in themes:
-        text = f'# {NOTE}\nsystem: "base16"\nname: "{t.name}"\nauthor: "local"\nvariant: "{t.mode}"\npalette:\n'
-        text += "".join(f'  base{i:02X}: "{t.c[r]}"\n' for i, r in enumerate(BASE16))
+        # The spec wants 00-07 to run in order from background to strongest text, so two steps are blends.
+        colors = [t.c[r] for r in BASE16]
+        colors[6] = t.mix("strong", "80", onto="text")
+        if t.mode == "dark":  # bg_alt is darker than bg here, which is the wrong direction
+            colors[1] = t.mix("border", "80")
+        text = f'# {NOTE}\nsystem: "base16"\nname: "{t.name}"\nauthor: "Ninad Khargonkar"\nvariant: "{t.mode}"\npalette:\n'
+        text += "".join(f'  base{i:02X}: "{c}"\n' for i, c in enumerate(colors))
         write(out / "base16" / f"{t.slug}.yaml", text)
 
 
